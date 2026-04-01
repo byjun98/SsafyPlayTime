@@ -79,3 +79,46 @@ crashlytics-build.properties
 *~
 *.swp
 *.swo
+
+# Public code repo guardrails
+/media/
+/Assets/Animations/
+/Assets/Blink/
+/Assets/EasyColliderEditor/
+/Assets/Editor/
+/Assets/Epic Toon FX/
+/Assets/Food Pack-Demo/
+/Assets/GUI Kit - Bundle 1/
+/Assets/GUIPackCartoon/
+/Assets/Hovl Studio/
+/Assets/Input Sprites for TextMesh Pro/
+/Assets/ithappy/
+/Assets/KayKit Mini-Game Variety Pack_1.2/
+/Assets/KayKit_Adventurers_1.0_FREE/
+/Assets/Layer Lab/
+/Assets/Low Poly Fruits/
+/Assets/LP_SciFiWeapons_Lite/
+/Assets/Models/
+/Assets/PartyMonsterRumblePBR/
+/Assets/Pavel Kutejnikov/
+/Assets/Photon/
+/Assets/Plugins/
+/Assets/Polygon Arsenal/
+/Assets/Prefab/
+/Assets/ProBuilder Data/
+/Assets/Resources/
+/Assets/Samples/
+/Assets/Settings/
+/Assets/SpecialSkillsEffectsPack/
+/Assets/ssaty_export/
+/Assets/Starter Assets/
+/Assets/StreamingAssets/
+/Assets/TextMesh Pro/
+/Assets/Travis Game Assets/
+/Assets/TutorialInfo/
+/Assets/VisionarySpaces/
+/Assets/YughuesFreeRockMaterials/
+*.psd
+*.unitypackage
+*.zip
+*.Zip

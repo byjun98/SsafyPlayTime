@@ -44,3 +44,46 @@ nginx/ssl/*.crt
 .claude/
 .claude-code/
 unity-batch-compile.log
+
+# Public code repo guardrails
+client/media/
+client/Assets/Animations/
+client/Assets/Blink/
+client/Assets/EasyColliderEditor/
+client/Assets/Editor/
+client/Assets/Epic Toon FX/
+client/Assets/Food Pack-Demo/
+client/Assets/GUI Kit - Bundle 1/
+client/Assets/GUIPackCartoon/
+client/Assets/Hovl Studio/
+client/Assets/Input Sprites for TextMesh Pro/
+client/Assets/ithappy/
+client/Assets/KayKit Mini-Game Variety Pack_1.2/
+client/Assets/KayKit_Adventurers_1.0_FREE/
+client/Assets/Layer Lab/
+client/Assets/Low Poly Fruits/
+client/Assets/LP_SciFiWeapons_Lite/
+client/Assets/Models/
+client/Assets/PartyMonsterRumblePBR/
+client/Assets/Pavel Kutejnikov/
+client/Assets/Photon/
+client/Assets/Plugins/
+client/Assets/Polygon Arsenal/
+client/Assets/Prefab/
+client/Assets/ProBuilder Data/
+client/Assets/Resources/
+client/Assets/Samples/
+client/Assets/Settings/
+client/Assets/SpecialSkillsEffectsPack/
+client/Assets/ssaty_export/
+client/Assets/Starter Assets/
+client/Assets/StreamingAssets/
+client/Assets/TextMesh Pro/
+client/Assets/Travis Game Assets/
+client/Assets/TutorialInfo/
+client/Assets/VisionarySpaces/
+client/Assets/YughuesFreeRockMaterials/
+*.psd
+*.unitypackage
+*.zip
+*.Zip

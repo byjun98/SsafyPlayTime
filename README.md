@@ -1,8 +1,12 @@
 # SsafyPlayTime - 래그돌 멀티플레이어 파티 배틀 게임
 
-<p align="center">
-  <img src="./client/media/SsafyPlayTimeLogo.png" alt="SsafyPlayTime 로고" width="50%">
-</p>
+> 공개용 코드 저장소 안내
+>
+> 이 저장소는 포트폴리오/코드 공개용으로 정리된 버전입니다.
+> 원본 작업 프로젝트에 포함되어 있던 써드파티 Unity 에셋, 상용 플러그인, 샘플/데모 리소스, 시연 영상 및 로고 파일은 공개본에서 제외했습니다.
+> 아래 소개 문서는 원본 프로젝트 기준 설명을 포함하며, 현재 공개 저장소에는 `client/Assets/_Project`, `client/Packages`, `client/ProjectSettings` 중심의 코드와 설정만 남겨두었습니다.
+
+> 로고 및 시연 영상 파일은 공개 저장소에서 제외했습니다.
 
 <br>
 
@@ -208,22 +212,7 @@ SsafyPlayTime/
 
 ## 시연 영상
 
-| 영상                                             | 설명         |
-| ---------------------------------------------- | ---------- |
-| [이동](./client/media/wasd.mp4)                  | WASD 이동 조작 |
-| [펀치](./client/media/punch.mp4)                 | 기본 펀치 공격   |
-| [박치기](./client/media/headbutt.mp4)             | 박치기 공격     |
-| [날라차기](./client/media/airkick.mp4)             | 공중 킥 공격    |
-| [던지기](./client/media/throw.mp4)                | 그랩 후 던지기   |
-| [들기](./client/media/head.mp4)                  | 머리 위 들기    |
-| [아메리카노](./client/media/americano.mp4)          | 슈퍼 아머 아이템  |
-| [화염 방사기](./client/media/flame.mp4)             | 화염 방사기     |
-| [블랙홀](./client/media/blackhole.mp4)            | 블랙홀 폭탄     |
-| [커지기](./client/media/bigitem.mp4)              | 크기 증가 아이템  |
-| [작아지기](./client/media/smallitem.mp4)           | 크기 감소 아이템  |
-| [투명화](./client/media/invisibile.mp4)           | 투명화 아이템    |
-| [위성 폭격](./client/media/settlelight%20beam.mp4) | 위성 폭격 궁극기  |
-| [낙하](./client/media/drop.mp4)                  | 낙하 & 데스존   |
+공개 저장소에서는 시연 영상 파일을 제외했습니다.
 
 <br>
 
