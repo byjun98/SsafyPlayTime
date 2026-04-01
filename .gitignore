@@ -46,7 +46,6 @@ nginx/ssl/*.crt
 unity-batch-compile.log
 
 # Public code repo guardrails
-client/media/
 client/Assets/Animations/
 client/Assets/Blink/
 client/Assets/EasyColliderEditor/

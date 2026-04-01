@@ -81,7 +81,6 @@ crashlytics-build.properties
 *.swo
 
 # Public code repo guardrails
-/media/
 /Assets/Animations/
 /Assets/Blink/
 /Assets/EasyColliderEditor/
