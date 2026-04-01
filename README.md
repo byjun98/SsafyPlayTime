@@ -13,6 +13,74 @@
 
 <br>
 
+## 한 줄 소개
+
+**SsafyPlayTime**은 Unity + Photon Fusion 기반의 **4인 액티브 레그돌 파티 배틀 게임**입니다.  
+제가 특히 깊게 맡은 영역은 **레그돌 물리, 그랩/운반/던지기, 캐릭터 움직임과 물리 연출, 네트워크 프레젠테이션/보간 일부, 호스트 마이그레이션 대응 구조**입니다.
+
+<br>
+
+## 내가 맡은 핵심 영역
+
+- **액티브 레그돌 상태 제어**: 부위별 pin/muscle weight, 스턴/다운/운반/피격 상태 전환, wobble/flinch/anchor overlay까지 세밀하게 조정했습니다.
+- **그랩/운반/던지기 파이프라인**: 손 단위 그랩 처리, anchor 선택, stunned target 운반, release/throw 안전 처리까지 하나의 전투 상호작용 흐름으로 설계했습니다.
+- **캐릭터 움직임과 물리 기반 액션 연출**: 이동 상태 머신, 카메라 기준 이동감, procedural punch/kick/headbutt, active ragdoll과 애니메이션의 연결을 다듬었습니다.
+- **네트워크 프레젠테이션과 동기화 일부**: puppet state sync, proxy interpolation, AOI, migration-aware provider 같은 구조를 구현하고 보강했습니다.
+- **캐릭터 모델링/셋업 연계**: humanoid 캐릭터를 PuppetMaster/IK/네트워크 구조에 얹기 위한 셋업 자동화와 리그 연결도 다뤘습니다.
+
+## 관련 코드 경로
+
+- `client/Assets/_Project/Scripts/Character/BodyPartPhysicsManager.cs`
+- `client/Assets/_Project/Scripts/Character/HandGrabHandler.cs`
+- `client/Assets/_Project/Scripts/Character/CharacterGrabController.cs`
+- `client/Assets/_Project/Scripts/Character/CarryRig.cs`
+- `client/Assets/_Project/Scripts/Character/ProceduralGrabArm.cs`
+- `client/Assets/_Project/Scripts/Character/ProceduralPunchArm.cs`
+- `client/Assets/_Project/Scripts/Character/ProceduralKickLeg.cs`
+- `client/Assets/_Project/Scripts/Character/PartyMonsterAnimationDriver.cs`
+- `client/Assets/_Project/Scripts/Network/PuppetStateSync.cs`
+- `client/Assets/_Project/Scripts/Network/PlayerAOIUpdater.cs`
+- `client/Assets/_Project/Scripts/Network/MigrationAwareNetworkObjectProvider.cs`
+- `client/Assets/_Project/Scripts/Editor/PuppetMasterAutoSetup.cs`
+
+<br>
+
+## 대표 시연 먼저 보기
+
+> GitHub README에서는 저장소 내부 `mp4`가 새 페이지에서 열릴 수 있습니다.  
+> 면접관이 빠르게 보기 좋은 순서로 대표 시연만 먼저 배치했습니다.
+
+| 우선순위 | 영상 | 포인트 |
+| --- | --- | --- |
+| 1 | [던지기](./client/media/throw.mp4) | 그랩, 운반, release 타이밍이 보이는 핵심 전투 상호작용 |
+| 2 | [들기](./client/media/head.mp4) | stunned target 운반과 active ragdoll 표현 확인 |
+| 3 | [날라차기](./client/media/airkick.mp4) | 물리 기반 공격 연출과 공중 액션 감각 확인 |
+| 4 | [펀치](./client/media/punch.mp4) | 기본 근접 전투 템포와 피격 반응 확인 |
+| 5 | [이동](./client/media/wasd.mp4) | 카메라 기준 이동, 캐릭터 조작감, locomotion 확인 |
+
+<br>
+
+## 기술적으로 풀어낸 문제
+
+- **물리와 애니메이션이 서로 싸우는 문제**: PuppetMaster 위에 단순 애니메이션 재생이 아니라, 부위별 상태값과 IK/pose overlay를 분리해 active ragdoll이 무너지지 않도록 설계했습니다.
+- **그랩/운반/던지기에서 상태가 쉽게 꼬이는 문제**: hand-level 처리, carry rig, action state, release/throw 로직을 분리해서 단순 grab 스크립트가 아니라 하나의 전투 파이프라인으로 정리했습니다.
+- **멀티플레이 프록시가 끊겨 보이는 문제**: owner simulation과 proxy presentation을 나누고, latest 추종 대신 snapshot interpolation 기반으로 보간했습니다.
+- **물리 기반 멀티플레이에서 업데이트가 과해지는 문제**: AOI, Puppet LOD, pooled provider를 적용해 불필요한 네트워크/물리 업데이트를 줄였습니다.
+
+## 정량적으로 말할 수 있는 근거
+
+- **AOI 갱신 주기**: `80m` 반경을 `0.1초(10Hz)` 주기로 갱신
+- **Puppet 상태 동기화**: `0.1초` 간격으로 상태 변화만 전송
+- **Ragdoll overlay 업데이트**: `0.05초(20Hz)` 간격으로 wobble/flinch/anchor overlay 반영
+- **Puppet LOD 기준**: `15m / 20m / 25m`
+- **LOD 체크 주기**: `0.5초`
+- **Procedural Punch**: `0.17 / 0.09 / 0.27초`, `180f`
+- **Procedural Kick**: `0.09 / 0.08 / 0.24초`, `260f`
+
+> 주의: 이 저장소에는 `성능 00% 향상`처럼 전후 비교 벤치마크가 남아 있지 않아, README에는 측정되지 않은 수치를 쓰지 않았습니다.
+
+<br>
+
 ## 프로젝트 소개
 
 **SsafyPlayTime**은 Unity와 Photon Fusion 기반의 **래그돌 물리 엔진**을 활용한 **4인 멀티플레이어 파티 배틀 게임**입니다.
@@ -107,31 +175,27 @@
 
 ```
 SsafyPlayTime/
-├── client/                          # Unity 프로젝트
+├── client/
 │   ├── Assets/
-│   │   ├── _Project/                # 프로젝트 코어
-│   │   │   ├── Scripts/
-│   │   │   │   ├── Audio/           # 오디오 시스템 (3채널 볼륨 관리)
-│   │   │   │   ├── Character/       # 캐릭터 물리, 카메라, 그랩, 래그돌
-│   │   │   │   ├── Combat/          # 전투 시스템
-│   │   │   │   ├── Game/            # 게임 모드, 아이템, 스폰, UI
-│   │   │   │   ├── Lobby/           # 로비 UI, 방 관리, 캐릭터 선택
-│   │   │   │   ├── Network/         # NetworkPlayer, 동기화, 입력
-│   │   │   │   ├── Session/         # 세션 매니저
-│   │   │   │   ├── Stage/           # 스테이지 기믹 (트램폴린, 데스존 등)
-│   │   │   │   ├── UI/              # UI 컴포넌트
-│   │   │   │   └── Performance/     # 퍼포먼스 최적화 (LOD 등)
-│   │   │   ├── Data/                # CSV 데이터 테이블 (아이템, 전투, VFX, SFX)
-│   │   │   ├── Prefabs/             # 프리팹 (캐릭터, 아이템, 이펙트, 스테이지)
-│   │   │   ├── Scenes/              # 씬 파일 (Launcher, Game, GameEnd 등)
-│   │   │   └── Sounds/              # 사운드 에셋
-│   │   ├── Photon/                  # Photon Fusion 네트워크 라이브러리
-│   │   └── PartyMonsterRumblePBR/   # 캐릭터 모델 에셋
-│   ├── media/                       # 시연 영상 및 로고
-│   └── Docs/                        # 오디오 가이드라인 등 문서
-├── docs/                            # 프로젝트 산출물 (추후 추가)
-├── tools/                           # 유틸리티 스크립트
-├── .env.example                     # 환경 변수 템플릿
+│   │   └── _Project/                # 공개 가능한 프로젝트 코어 코드/설정/데이터
+│   │       ├── Scripts/
+│   │       │   ├── Character/       # 레그돌, 그랩, 카메라, 움직임, 애니메이션
+│   │       │   ├── Network/         # NetworkPlayer, 상태 동기화, AOI, 마이그레이션 대응
+│   │       │   ├── Game/            # 아이템, 스폰, 규칙, 게임 흐름
+│   │       │   ├── Combat/          # 피격, 데미지, 스턴 처리
+│   │       │   ├── Lobby/           # 로비/방/캐릭터 선택
+│   │       │   ├── Stage/           # 맵 기믹과 환경 상호작용
+│   │       │   ├── Performance/     # Puppet LOD 등 성능 관리
+│   │       │   └── Audio/           # 사운드와 볼륨 제어
+│   │       ├── Data/                # 전투/아이템/오디오 데이터 테이블
+│   │       ├── Prefabs/
+│   │       └── Scenes/
+│   ├── Packages/                    # Unity 패키지 설정
+│   ├── ProjectSettings/             # Unity 프로젝트 설정
+│   └── media/                       # 로고와 시연 영상
+├── docs/
+├── tools/
+├── .env.example
 └── README.md
 ```
 
