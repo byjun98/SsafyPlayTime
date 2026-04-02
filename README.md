@@ -1,110 +1,339 @@
 # SsafyPlayTime
 
-> **공개용 저장소 안내**
->
-> 포트폴리오용으로 정리한 저장소. 써드파티 Unity 에셋과 상용 플러그인은 제외했고, `client/Assets/_Project`, `client/Packages`, `client/ProjectSettings` 중심의 코드와 설정만 남겨둠. 시연 영상은 포함.
+> 친구들과 웃으며 즐기는 물리 기반 멀티플레이 파티 게임
+
+- 서비스명: SsafyPlayTime
+- 프로젝트 기간: 2026.02.24 ~ 2026.04.11 (7주)
+- 개발 인원: 6명
 
 <p align="center">
-  <img src="./client/media/SsafyPlayTimeLogo.png" alt="SsafyPlayTime 로고" width="50%">
+  <img src="docs/SSAFY%20PlayTime.png" alt="SsafyPlayTime 대표 이미지" width="80%">
 </p>
 
-Unity + Photon Fusion 기반 **4인 래그돌 파티 배틀 게임**. 캐릭터를 골라 펀치, 발차기, 그랩, 던지기로 싸우고, 블랙홀 폭탄이나 화염 방사기 같은 아이템을 써서 상대를 밀어내는 액션 파티 게임.
+Unity + Photon Fusion 기반 4인 래그돌 파티 배틀 게임입니다. 캐릭터를 골라 펀치, 발차기, 그랩, 던지기로 싸우고, 블랙홀 폭탄이나 화염 방사기 같은 아이템을 활용해 상대를 밀어내는 액션 중심의 멀티플레이 경험을 목표로 했습니다.
 
-**프로젝트 기간**: 2026.02.24 ~ 2026.04.11 (7주)
+> 공개용 저장소 안내
+> 
+> 포트폴리오용으로 정리한 저장소입니다. 써드파티 Unity 에셋과 상용 플러그인은 제외했고, `client/Assets/_Project`, `client/Packages`, `client/ProjectSettings` 중심의 코드와 설정, 그리고 시연용 미디어만 포함했습니다.
 
 ---
 
-## 내가 맡은 부분
+## 목차
 
-래그돌 물리, 그랩/운반/던지기, 캐릭터 움직임, 네트워크 프레젠테이션 일부, 호스트 마이그레이션 대응.
+- [기획 배경](#기획-배경)
+- [서비스 주요 기능](#서비스-주요-기능)
+- [주요 화면 및 기능 소개](#주요-화면-및-기능-소개)
+- [프로젝트 핵심 기술](#프로젝트-핵심-기술)
+- [개인 기여사항](#개인-기여사항)
+- [게임 플레이 상세](#게임-플레이-상세)
+- [프로젝트 구조](#프로젝트-구조)
+- [팀원 소개](#팀원-소개)
+- [기술 스택](#기술-스택)
+- [실행 방법](#실행-방법)
 
-### 핵심 작업과 풀었던 문제
+---
+
+## 기획 배경
+
+### 기존 파티 게임에서 느낀 피로 요소
+
+- 보상을 위한 반복 플레이가 앞서면서 한 판 자체의 재미가 약해지는 경우가 많았습니다.
+- 가입 절차와 준비 과정이 복잡하면 친구들과 가볍게 즐기기 어려웠습니다.
+- 한 판의 플레이 타임이 길어질수록 부담 없이 재시도하기 어려웠습니다.
+- 처음 접하는 사람도 바로 이해할 수 있는 직관적인 규칙이 필요했습니다.
+
+### SsafyPlayTime이 제안한 방향
+
+움직이고, 부딪히고, 던지는 순간 자체가 재미가 되도록 설계했습니다.
+
+- 복잡한 설명 없이 뛰고, 치고, 잡고, 던지는 단순한 조작 구조
+- 짧은 플레이 타임 안에 즉각적인 피드백을 주는 물리 기반 전투
+- 탈락 이후에도 유령 투척과 관전으로 끝까지 참여할 수 있는 흐름
+
+---
+
+## 서비스 주요 기능
+
+### 멀티플레이 로비
+
+- 방 생성, 입장, 목록 갱신을 실시간으로 반영
+- 캐릭터 선택 결과와 준비 상태를 모든 참가자에게 동기화
+- 방장과 참가자 권한을 분리하고 4인 준비 완료 시 게임 시작
+
+### 전투 및 아이템
+
+- 펀치, 발차기, 박치기, 그랩, 던지기 등 물리 기반 전투 액션 제공
+- 블랙홀 폭탄, 화염 방사기, 위성 폭격 같은 공격형 아이템 제공
+- 커지기, 작아지기, 투명화, 아메리카노 등 상황 반전용 아이템 제공
+
+### 탈락 이후 참여 구조
+
+- 탈락 후 유령이 되어 폭탄과 바나나 껍질을 던질 수 있음
+- 관전 카메라로 남은 플레이어의 경기를 계속 지켜볼 수 있음
+- 경기 종료 후 순위 결과와 로비 복귀 흐름을 일관되게 제공
+
+---
+
+## 주요 화면 및 기능 소개
+
+### 1. 로비
+
+| 방 생성                                    | 캐릭터 선택                                 |
+|:---------------------------------------:|:--------------------------------------:|
+| <img src="docs/방%20생성.gif" width="420"> | <img src="docs/캐릭터선택.gif" width="420"> |
+
+- 방을 생성하거나 목록에서 방을 선택해 입장할 수 있습니다.
+- 캐릭터 선택 시 모든 참가자 화면에 실시간으로 반영됩니다.
+- 방장 외 모든 참가자가 준비 완료하면 방장이 게임을 시작할 수 있습니다.
+
+### 2. 캐릭터 동작
+
+| 이동                                  | 펀치                                  |
+|:-----------------------------------:|:-----------------------------------:|
+| <img src="docs/이동.gif" width="420"> | <img src="docs/펀치.gif" width="420"> |
+
+| 발차기                                  | 드롭킥                                  |
+|:------------------------------------:|:------------------------------------:|
+| <img src="docs/발차기.gif" width="420"> | <img src="docs/드롭킥.gif" width="420"> |
+
+| 박치기                                  | 잡기                                  |
+|:------------------------------------:|:-----------------------------------:|
+| <img src="docs/박치기.gif" width="420"> | <img src="docs/잡기.gif" width="420"> |
+
+| 던지기                                  |
+|:------------------------------------:|
+| <img src="docs/던지기.gif" width="420"> |
+
+- 이동과 점프를 포함한 기본 조작은 직관적으로 누구나 바로 적응할 수 있습니다.
+- 펀치, 발차기, 드롭킥, 박치기 등 다양한 근접 액션으로 상대를 밀어낼 수 있습니다.
+- 잡기와 던지기를 통해 래그돌 물리를 전투 핵심으로 끌어왔습니다.
+
+### 3. 공격 아이템
+
+| 블랙홀 폭탄                               | 화염 방사기                                 |
+|:------------------------------------:|:--------------------------------------:|
+| <img src="docs/블랙홀.gif" width="420"> | <img src="docs/화염방사기.gif" width="420"> |
+
+| 위성 폭격                                  |
+|:--------------------------------------:|
+| <img src="docs/궤도레이저.gif" width="420"> |
+
+- 각 아이템은 범위, 지속시간, 판정 방식이 달라 상황에 맞는 선택이 중요합니다.
+- 근접 전투 중심 흐름에 순간적인 변수와 역전 요소를 추가합니다.
+
+### 4. 변형 아이템
+
+| 거대화                                  | 소형화                                  |
+|:------------------------------------:|:------------------------------------:|
+| <img src="docs/거대화.gif" width="420"> | <img src="docs/소형화.gif" width="420"> |
+
+| 투명화                                  | 아메리카노                                  |
+|:------------------------------------:|:--------------------------------------:|
+| <img src="docs/투명화.gif" width="420"> | <img src="docs/아메리카노.gif" width="420"> |
+
+- 캐릭터 상태를 직접 바꾸는 아이템으로 전투 양상을 크게 흔들 수 있습니다.
+- 회피, 압박, 기믹 대응 같은 선택지를 만들어 전략 폭을 넓혔습니다.
+
+### 5. 유령 투척 시스템
+
+| 폭탄 던지기                                 | 바나나 껍질 던지기                           |
+|:--------------------------------------:|:------------------------------------:|
+| <img src="docs/폭탄던지기.gif" width="420"> | <img src="docs/바나나.gif" width="420"> |
+
+- 탈락 후에도 유령 상태로 경기 흐름에 영향을 줄 수 있습니다.
+- 단순 관전에서 끝나지 않고 끝까지 긴장감을 유지하는 구조를 만들었습니다.
+
+### 6. 게임 종료 및 결과
+
+| 게임 종료 및 순위 결과                            |
+|:----------------------------------------:|
+| <img src="docs/승리%20포즈.gif" width="420"> |
+
+- 경기 종료 시 전체 순위 결과가 모든 참가자 화면에 동시에 표시됩니다.
+- 로비 복귀 이후 바로 다음 게임을 이어갈 수 있도록 흐름을 정리했습니다.
+
+---
+
+## 프로젝트 핵심 기술
+
+### Photon Fusion 기반 Host Mode 네트워크 구조
+
+- 플레이어 중 한 명이 Host가 되어 게임 로직과 물리 연산을 담당하는 구조를 사용했습니다.
+- Remote 클라이언트는 입력을 전달하고 Host가 결과를 확정해 권위 있는 상태를 유지합니다.
+- Host 이탈 시 Host Migration을 통해 세션을 이어갈 수 있도록 설계했습니다.
+
+### State Synchronization
+
+- `[Networked]` 속성을 사용해 위치, 회전, 애니메이션 상태, 아이템 효과를 실시간으로 동기화했습니다.
+- 물리 기반 이동에는 `NetworkRigidbody`를 적용해 충돌과 튕김까지 일관되게 맞췄습니다.
+- owner simulation과 proxy presentation을 분리해 입력 체감과 원격 표현을 함께 관리했습니다.
+
+### AOI와 LOD 기반 최적화
+
+- AOI를 적용해 플레이어 주변 일정 범위 내 오브젝트만 네트워크 업데이트 대상으로 유지했습니다.
+- Puppet LOD를 거리 기준으로 조절해 불필요한 원격 물리 표현 비용을 줄였습니다.
+- 상태 변화만 일정 간격으로 전송해 과도한 업데이트를 줄였습니다.
+
+### 액티브 래그돌 전투 파이프라인
+
+- PuppetMaster 기반 액티브 래그돌 위에 그랩, 운반, 던지기, 피격, 다운 상태를 연결했습니다.
+- 단순 애니메이션 재생이 물리와 충돌하지 않도록 상태 제어와 pose overlay를 분리했습니다.
+- 이동 상태 머신, 카메라 기준 이동, procedural 공격 동작을 하나의 전투 흐름으로 정리했습니다.
+
+### RPC 기반 이벤트 전달
+
+- 아이템 사용, 탈락 판정, 게임 시작과 종료처럼 일회성 이벤트는 RPC로 처리했습니다.
+- 지속 상태 동기화와 순간 이벤트 전달의 역할을 분리해 네트워크 구조를 명확하게 유지했습니다.
+
+---
+
+## 개인 기여사항
+
+래그돌 물리, 그랩/운반/던지기, 캐릭터 움직임, 네트워크 프레젠테이션 일부, 호스트 마이그레이션 대응을 담당했습니다.
+
+### 기여한 시스템과 해결한 문제
 
 **액티브 래그돌 상태 제어**
-- 부위별 pin/muscle weight 조정, 스턴/다운/운반/피격 상태 전환, wobble/flinch/anchor overlay
-- PuppetMaster 위에 단순 애니메이션 재생하면 물리랑 싸우는 문제가 있어서, 부위별 상태값과 IK/pose overlay를 분리해서 해결
 
-**그랩/운반/던지기**
-- 손 단위 그랩 → anchor 선택 → stunned target 운반 → release/throw까지의 파이프라인
-- 상태가 쉽게 꼬여서, hand-level 처리/carry rig/action state/release 로직을 분리해서 하나의 전투 파이프라인으로 정리
+- 부위별 `pinWeight`, `muscleWeight`를 조절하고 스턴, 다운, 운반, 피격 상태 전환을 설계했습니다.
+- 물리와 애니메이션이 서로 충돌하는 문제를 줄이기 위해 부위별 상태값과 IK, pose overlay를 분리했습니다.
 
-**캐릭터 움직임과 물리 액션**
-- 이동 상태 머신, 카메라 기준 이동, procedural punch/kick/headbutt
-- active ragdoll과 애니메이션 연결
+**그랩, 운반, 던지기 파이프라인**
 
-**네트워크 동기화**
-- owner simulation과 proxy presentation 분리, snapshot interpolation 기반 보간
-- AOI(`80m`, `10Hz`), Puppet LOD(`15/20/25m`, `0.5초` 체크), 상태 변화만 `0.1초` 간격 전송으로 불필요한 업데이트 줄임
-- migration-aware provider 구현
+- 손 단위 그랩, anchor 선택, stunned target 운반, release, throw까지 이어지는 흐름을 구현했습니다.
+- 상태가 쉽게 꼬이는 문제를 줄이기 위해 hand-level 처리, carry rig, action state, release 로직을 분리했습니다.
+
+**캐릭터 움직임과 절차형 전투 액션**
+
+- 이동 상태 머신과 카메라 기준 이동을 구성했습니다.
+- procedural punch, kick, headbutt를 액티브 래그돌과 연결해 피드백을 강화했습니다.
+
+**네트워크 동기화와 호스트 마이그레이션 대응**
+
+- snapshot interpolation 기반 보간과 owner/proxy 분리를 적용했습니다.
+- AOI, Puppet LOD, 상태 변화 전송 간격 조절로 불필요한 네트워크 업데이트를 줄였습니다.
+- migration-aware provider를 구현해 Host Migration 이후의 복구 흐름을 보강했습니다.
 
 **캐릭터 셋업 자동화**
-- humanoid 캐릭터를 PuppetMaster/IK/네트워크 구조에 올리기 위한 에디터 자동화
+
+- humanoid 캐릭터를 PuppetMaster, IK, 네트워크 구조에 올리기 위한 에디터 자동화 도구를 만들었습니다.
 
 ### 관련 코드
 
-```
-Scripts/Character/  BodyPartPhysicsManager, HandGrabHandler, CharacterGrabController,
-                    CarryRig, ProceduralGrabArm, ProceduralPunchArm, ProceduralKickLeg,
-                    PartyMonsterAnimationDriver
-Scripts/Network/    PuppetStateSync, PlayerAOIUpdater, MigrationAwareNetworkObjectProvider
-Scripts/Editor/     PuppetMasterAutoSetup
-```
+```text
+client/Assets/_Project/Scripts/Character/
+  BodyPartPhysicsManager
+  HandGrabHandler
+  CharacterGrabController
+  CarryRig
+  ProceduralGrabArm
+  ProceduralPunchArm
+  ProceduralKickLeg
+  PartyMonsterAnimationDriver
 
-> 전체 경로: `client/Assets/_Project/Scripts/` 하위
+client/Assets/_Project/Scripts/Network/
+  PuppetStateSync
+  PlayerAOIUpdater
+  MigrationAwareNetworkObjectProvider
+
+client/Assets/_Project/Scripts/Editor/
+  PuppetMasterAutoSetup
+```
 
 ---
 
-## 시연 영상
-
-대표 시연:
-
-| 영상 | 포인트 |
-| --- | --- |
-| [던지기](./client/media/throw.mp4) | 그랩 → 운반 → release 흐름 |
-| [들기](./client/media/head.mp4) | stunned target 운반 + 래그돌 표현 |
-| [날라차기](./client/media/airkick.mp4) | 물리 기반 공중 공격 |
+## 게임 플레이 상세
 
 <details>
-<summary>전체 영상 목록</summary>
+<summary>상세 전투, 아이템, 스테이지 정보 보기</summary>
 
-| 영상 | 설명 |
-| --- | --- |
-| [이동](./client/media/wasd.mp4) | WASD 이동 |
-| [펀치](./client/media/punch.mp4) | 기본 펀치 |
-| [박치기](./client/media/headbutt.mp4) | 박치기 |
-| [날라차기](./client/media/airkick.mp4) | 공중 킥 |
-| [던지기](./client/media/throw.mp4) | 그랩 후 던지기 |
-| [들기](./client/media/head.mp4) | 머리 위 들기 |
-| [아메리카노](./client/media/americano.mp4) | 슈퍼 아머 |
-| [화염 방사기](./client/media/flame.mp4) | 화염 방사기 |
-| [블랙홀](./client/media/blackhole.mp4) | 블랙홀 폭탄 |
-| [커지기](./client/media/bigitem.mp4) | 크기 증가 |
-| [작아지기](./client/media/smallitem.mp4) | 크기 감소 |
-| [투명화](./client/media/invisibile.mp4) | 투명화 |
-| [위성 폭격](./client/media/settlelight%20beam.mp4) | 위성 폭격 |
-| [낙하](./client/media/drop.mp4) | 낙하 & 데스존 |
+### 전투 액션
+
+| 액션   | 입력                | 기절 데미지 | 넉백  |
+| ---- | ----------------- | ------ | --- |
+| 펀치   | 좌클릭 (짧게)          | 12     | 10  |
+| 강펀치  | 달리기 + 좌클릭         | 35     | 10  |
+| 어퍼컷  | 우클릭 (정지 중)        | 28     | 12  |
+| 발차기  | 우클릭 (짧게)          | 14     | 12  |
+| 날라차기 | 공중 + 우클릭          | 36     | 20  |
+| 박치기  | 휠 클릭              | 20     | 6   |
+| 그랩   | 좌클릭 (길게)          | -      | -   |
+| 던지기  | 그랩 + 우클릭 홀드 후 릴리즈 | 15     | 14  |
+
+기절 시스템은 누적 데미지, 그로기, 기절, 자동 회복 단계로 구성되어 있으며 공중, 그로기, 회복 상태에 따라 타격 배율이 달라집니다.
+
+### 아이템
+
+| 아이템    | 타입  | 효과                   |
+| ------ | --- | -------------------- |
+| 블랙홀 폭탄 | 소모품 | 범위 9m, 적 흡입 + 기절     |
+| 커지기    | 소모품 | 1.4배, 넉백 저항 증가       |
+| 작아지기   | 소모품 | 0.65배, 이동속도 증가       |
+| 아메리카노  | 소모품 | 슈퍼 아머 7초             |
+| 화염 방사기 | 장비  | 지속 데미지, 범위 8m, 과열 있음 |
+| 투명화    | 소모품 | 7초 투명, 공격 시 해제       |
+| 수박 칼   | 장비  | 강한 근접 타격, 내구도 10     |
+| 위성 폭격  | 소모품 | 광역 15m, 3초 경고 후 폭격   |
+
+### 스테이지 기믹과 로비 흐름
+
+- 트램폴린, 회전 플랫폼, 토네이도, 해수면 상승, 데스존 등 환경 기믹을 배치했습니다.
+- 닉네임 입력 후 로비에서 방 생성과 입장이 가능하며 비밀번호 방도 지원합니다.
+- `Ssaty`, `AlG`, `Fit`, `Wise`, `Random` 캐릭터 선택과 3D 프리뷰를 제공합니다.
 
 </details>
 
 ---
 
-## 기술 스택
+## 시스템 아키텍처
 
-| 분류 | 스택 |
-| --- | --- |
-| Engine | Unity 2022.3.62f3 (URP 14.0), C# |
-| Networking | Photon Fusion 2, Photon Realtime |
-| Physics & Animation | PuppetMaster, Active Ragdoll, Cinemachine 2.10.6 |
-| Assets | PartyMonster Rumble PBR, Epic Toon FX, Polygon Arsenal |
-| Backend | Spring Boot, MySQL 8.0, Redis, JWT |
-| Infra | Docker, Docker Compose |
-| 협업 | Git/GitLab, Jira, Notion, Mattermost |
+<details>
+<summary>시스템 아키텍처 보기</summary>
+
+```text
+┌─────────────────────────────────────────────────────────┐
+│                    Unity Client (C#)                   │
+│                                                         │
+│  ┌──────────┐  ┌──────────┐  ┌────────────────────────┐ │
+│  │  Lobby   │  │  Game    │  │    Network Layer       │ │
+│  │  System  │  │  Logic   │  │                        │ │
+│  │          │  │          │  │  Photon Fusion 2       │ │
+│  │ • Room   │  │ • Combat │  │  • State Sync          │ │
+│  │ • Ready  │  │ • Item   │  │  • Input Auth          │ │
+│  │ • Char   │  │ • Stage  │  │  • Host Migration      │ │
+│  │   Select │  │ • Spawn  │  │                        │ │
+│  └──────────┘  │ • Score  │  └────────────────────────┘ │
+│                └──────────┘                             │
+│                                                         │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │
+│  │  Audio   │  │ Physics  │  │   Presentation       │   │
+│  │  System  │  │  Engine  │  │                      │   │
+│  │ • BGM    │  │ • Ragdoll│  │ • PuppetMaster       │   │
+│  │ • SFX    │  │ • Grab   │  │ • Active Ragdoll     │   │
+│  │ • Volume │  │ • Carry  │  │ • Animated Visual    │   │
+│  └──────────┘  └──────────┘  │ • Camera Rig         │   │
+│                              └──────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────┐
+│                   Backend Services                      │
+│                                                         │
+│    MySQL 8.0  ──  Spring Boot  ──  Redis  ──  JWT       │
+│    (유저 데이터)    (API 서버)      (세션)    (인증)      │
+└─────────────────────────────────────────────────────────┘
+```
+
+</details>
 
 ---
 
 ## 프로젝트 구조
 
-```
+<details>
+<summary>프로젝트 구조 보기</summary>
+
+```text
 SsafyPlayTime/
 ├── client/
 │   ├── Assets/_Project/
@@ -124,102 +353,39 @@ SsafyPlayTime/
 │   ├── ProjectSettings/
 │   └── media/
 ├── docs/
+├── exec/
 ├── tools/
 └── README.md
 ```
 
----
-
-## 게임 플레이
-
-### 전투 액션
-
-| 액션 | 입력 | 기절 데미지 | 넉백 |
-| --- | --- | --- | --- |
-| 펀치 | 좌클릭 (짧게) | 12 | 10 |
-| 강펀치 | 달리기 + 좌클릭 | 35 | 10 |
-| 어퍼컷 | 우클릭 (정지 중) | 28 | 12 |
-| 발차기 | 우클릭 (짧게) | 14 | 12 |
-| 날라차기 | 공중 + 우클릭 | 36 | 20 |
-| 박치기 | 휠 클릭 | 20 | 6 |
-| 그랩 | 좌클릭 (길게) | - | - |
-| 던지기 | 그랩 + 우클릭 홀드 후 릴리즈 | 15 | 14 |
-
-기절 시스템: 누적 데미지 → 그로기 → 기절 → 자동 회복. 공중/그로기/회복 중 상태에 따라 타격 배율 다름.
-
-### 아이템
-
-| 아이템 | 타입 | 효과 |
-| --- | --- | --- |
-| 블랙홀 폭탄 | 소모품 | 범위 9m, 적 흡입 + 기절 |
-| 커지기 | 소모품 | 1.4배, 넉백 저항 증가 |
-| 작아지기 | 소모품 | 0.65배, 이동속도 증가 |
-| 아메리카노 | 소모품 | 슈퍼 아머 7초 |
-| 화염 방사기 | 장비 | 지속 데미지, 범위 8m, 과열 있음 |
-| 투명화 | 소모품 | 7초 투명 (공격 시 해제) |
-| 수박 칼 | 장비 | 강한 근접 타격, 내구도 10 |
-| 위성 폭격 | 소모품 | 광역 15m, 3초 경고 후 폭격 |
-
-### 스테이지 기믹
-
-트램폴린, 회전 플랫폼, 토네이도, 해수면 상승, 데스존 등. 탈락 후에도 망자 던지기(GhostThrow)로 참여 가능.
-
-### 로비 & 매칭
-
-- 닉네임 입력 → 로비 → 방 생성/입장 (비밀번호 방 지원)
-- 캐릭터 선택 (Ssaty, AlG, Fit, Wise, Random) + 3D 프리뷰
-- 4인 준비 완료 시 방장이 게임 시작
+</details>
 
 ---
 
-## 시스템 아키텍처
+## 팀원 소개
 
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Unity Client (C#)                     │
-│                                                         │
-│  ┌──────────┐  ┌──────────┐  ┌────────────────────────┐ │
-│  │  Lobby   │  │  Game    │  │    Network Layer       │ │
-│  │  System  │  │  Logic   │  │  ┌──────────────────┐  │ │
-│  │          │  │          │  │  │  Photon Fusion 2  │  │ │
-│  │ • Room   │  │ • Combat │  │  │  (Host/Client)   │  │ │
-│  │ • Ready  │  │ • Item   │  │  │                  │  │ │
-│  │ • Char   │  │ • Stage  │  │  │ • State Sync     │  │ │
-│  │   Select │  │ • Spawn  │  │  │ • Input Auth     │  │ │
-│  └──────────┘  │ • Score  │  │  │ • Host Migration │  │ │
-│                └──────────┘  │  └──────────────────┘  │ │
-│                              └────────────────────────┘ │
-│  ┌──────────┐  ┌──────────┐  ┌──────────────────────┐   │
-│  │  Audio   │  │ Physics  │  │   Presentation       │   │
-│  │  System  │  │  Engine  │  │                      │   │
-│  │          │  │          │  │ • PuppetMaster       │   │
-│  │ • BGM    │  │ • Ragdoll│  │ • Active Ragdoll     │   │
-│  │ • SFX    │  │ • Grab   │  │ • Animated Visual    │   │
-│  │ • Volume │  │ • Carry  │  │ • Camera Rig         │   │
-│  └──────────┘  └──────────┘  └──────────────────────┘   │
-└─────────────────────────────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────┐
-│                   Backend Services                       │
-│                                                         │
-│    MySQL 8.0  ──  Spring Boot  ──  Redis  ──  JWT       │
-│    (유저 데이터)    (API 서버)      (세션)    (인증)      │
-└─────────────────────────────────────────────────────────┘
-```
+| 이름  | 역할  | 담당               |
+| --- | --- | ---------------- |
+| 변현준 | 팀장  | 래그돌 물리, 네트워크 동기화 |
+| 김태현 | 개발  | 아이템              |
+| 박준영 | 개발  | 맵 및 매커니즘         |
+| 박혜강 | 개발  | 전투 매커니즘, 아이템     |
+| 진윤세 | 개발  | 네트워크 동기화         |
+| 한민지 | 개발  | UI, 사운드          |
 
 ---
 
-## 팀원
+## 기술 스택
 
-| 이름 | 역할 | 담당 |
-| --- | --- | --- |
-| **변현준** | 팀장 | 래그돌 물리, 네트워크 동기화 |
-| 김태현 | 개발 | 아이템 |
-| 박준영 | 개발 | 맵 및 매커니즘 |
-| 박혜강 | 개발 | 전투 매커니즘, 아이템 |
-| 진윤세 | 개발 | 네트워크 동기화 |
-| 한민지 | 개발 | UI, 사운드 |
+| 분류                  | 스택                                                     |
+| ------------------- | ------------------------------------------------------ |
+| Engine              | Unity 2022.3.62f3 (URP 14.0), C#                       |
+| Networking          | Photon Fusion 2, Photon Realtime                       |
+| Physics & Animation | PuppetMaster, Active Ragdoll, Cinemachine 2.10.6       |
+| Assets              | PartyMonster Rumble PBR, Epic Toon FX, Polygon Arsenal |
+| Backend             | Spring Boot, MySQL 8.0, Redis, JWT                     |
+| Infra               | Docker, Docker Compose                                 |
+| Collaboration       | Git, GitLab, Jira, Notion, Mattermost                  |
 
 ---
 
@@ -229,18 +395,18 @@ SsafyPlayTime/
 
 - Unity 2022.3.62f3 (LTS)
 - Photon Fusion 2 App ID
-- Docker & Docker Compose (백엔드)
+- Docker 및 Docker Compose
 
-### 실행
+### 실행 절차
 
 ```bash
 cp .env.example .env
 # .env에 MySQL, Redis, JWT, Spring 설정 입력
 ```
 
-1. Unity Hub에서 `client/` 폴더를 프로젝트로 추가
-2. Photon Fusion App ID를 `PhotonAppSettings`에 입력
-3. `Assets/_Project/Scenes/LauncherScene.unity` 열고 Play
+1. Unity Hub에서 `client/` 폴더를 프로젝트로 추가합니다.
+2. Photon Fusion App ID를 `PhotonAppSettings`에 입력합니다.
+3. `Assets/_Project/Scenes/LauncherScene.unity`를 열고 Play 합니다.
 
 ---
 
